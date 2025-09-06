@@ -1,2 +1,10 @@
 
 .idea/
+
+refrigerant/__pycache__/
+
+.coverage
+
+coverage.xml
+
+refrigerant_test/__pycache__/

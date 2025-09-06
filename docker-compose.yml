@@ -27,6 +27,7 @@ services:
       db:
         condition: service_healthy
     environment:
+      DJANGO_SETTINGS_MODULE: refrigerant_app.settings.dev
       DB_HOST: db
       DB_PORT: 3306
       DB_NAME: refrigerant_db

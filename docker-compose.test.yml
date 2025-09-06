@@ -1,0 +1,38 @@
+services:
+  test-db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      # Use this variable consistently
+      MYSQL_DATABASE: test_refrigerant_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: rootpassword
+    healthcheck:
+      # CORRECTED: Referencing a variable available within this service
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "--password=rootpassword"]
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 55
+
+  web:
+    build: .
+    volumes:
+      - .:/app
+    depends_on:
+      test-db:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py migrate &&
+         coverage run manage.py test refrigerant_test -v 0 &&
+         coverage report -m &&
+         coverage xml"
+    environment:
+      DJANGO_SETTINGS_MODULE: refrigerant_app.settings.test
+      DB_HOST: test-db # Change from 'db' to 'test-db'
+      DB_PORT: 3306
+      DB_NAME: test_refrigerant_db
+      DB_USER: root
+      DB_PASSWORD: rootpassword # Set the correct password for the test database user
+      DB_ROOT_PASSWORD: rootpassword

@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand
 from ...models import Vessel
 import threading
@@ -16,15 +17,19 @@ class Command(BaseCommand):
 
         def user1():
             barrier.wait()
-            vessel = Vessel.objects.get(id=1)
-            vessel.content -= 10.0
-            vessel.save()
+            try:
+                vessel = Vessel.objects.get(id=1)
+                vessel.withdraw(10)
+            except ValidationError as e:
+                print(f"Thread 1: {e}")
 
         def user2():
             barrier.wait()
-            vessel = Vessel.objects.get(id=1)
-            vessel.content -= 10.0
-            vessel.save()
+            try:
+                vessel = Vessel.objects.get(id=1)
+                vessel.withdraw(10)
+            except ValidationError as e:
+                print(f"Thread 2: {e}")
 
         t1 = threading.Thread(target=user1)
         t2 = threading.Thread(target=user2)

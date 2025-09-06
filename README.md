@@ -20,6 +20,10 @@ Please submit your solution as a PR inside your own repository to simplify and s
 
     $ docker compose run web python manage.py withdraw
 
+#### To run your tests you can execute:
+
+    $ docker compose -f docker-compose.test.yml up --build --exit-code-from web
+
 ## The problem
 
 We have a refrigerant vessel with a starting content of 50 Kg. Our withdraw script simulates two users entering a 10 Kg withdrawal on the same vessel.
