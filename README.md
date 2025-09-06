@@ -14,11 +14,15 @@ Please submit your solution as a PR inside your own repository to simplify and s
 
 #### Run the Docker setup
 
-    $ docker-compose up --build -d
+    $ docker compose up --build -d
 
 #### Simulate withdrawing refrigerant from a vessel:
 
-    $ docker-compose run web python manage.py withdraw
+    $ docker compose run web python manage.py withdraw
+
+#### To run your tests you can execute:
+
+    $ docker compose -f docker-compose.test.yml up --build --exit-code-from web
 
 ## The problem
 
